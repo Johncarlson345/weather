@@ -1,7 +1,8 @@
 import express from 'express';
 import { MongoClient, ObjectId } from 'mongodb';
 import { fileURLToPath } from 'node:url';
-import { HttpError, lookupWeather } from './weather.js';
+import { HttpError } from './http.js';
+import { lookupWeather } from './weather.js';
 
 const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017', {
   serverSelectionTimeoutMS: 5000,
